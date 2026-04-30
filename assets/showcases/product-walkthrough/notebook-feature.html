@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Product feature deep-dive · Notebook aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { padding: 0; }
+  .layout { position: absolute; inset: 124px 64px 80px 64px; z-index: 2; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 24px; align-items: end; }
+  .head-num { font-family: var(--font-display); font-size: 36px; color: var(--brand-pink); transform: rotate(-3deg); margin-bottom: 12px; display: inline-block; }
+  h1 { font-family: var(--font-serif); font-weight: 600; font-size: 56px; line-height: 0.95; letter-spacing: -0.02em; color: var(--navy); }
+  h1 em { color: var(--brand-pink); font-style: italic; }
+  .one-liner { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+  .one-liner em { color: var(--brand-pink); font-style: italic; font-weight: 500; }
+
+  .mockup-area { display: flex; justify-content: center; padding: 20px 0; }
+  .browser-window {
+    width: 1400px; height: 540px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.20), 0 8px 24px rgba(0,0,0,0.10);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+    transform: rotate(-0.4deg);
+  }
+  .chrome { height: 40px; background: #f5f5f7; border-bottom: 1px solid #e5e5e7; display: flex; align-items: center; padding: 0 16px; gap: 12px; }
+  .traffic-lights { display: flex; gap: 8px; }
+  .traffic-lights .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .traffic-lights .red { background: #ed6a5e; }
+  .traffic-lights .yellow { background: #f4bf4f; }
+  .traffic-lights .green { background: #62c454; }
+  .url-bar { flex: 1; max-width: 600px; height: 26px; background: #fff; border: 1px solid #e0e0e2; border-radius: 6px; display: flex; align-items: center; padding: 0 12px; font-family: var(--font-sans); font-size: 13px; color: #333; margin-left: 12px; }
+  .browser-content { padding: 32px 40px; height: calc(100% - 40px); overflow: hidden; }
+  .browser-content h2 { font-family: var(--font-serif); font-weight: 600; font-size: 28px; color: var(--navy); margin-bottom: 16px; }
+  .placeholder-data {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+  }
+  .placeholder-card { padding: 16px 20px; background: #fafafa; border-left: 3px solid var(--brand-blue); }
+  .placeholder-card .label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
+  .placeholder-card .value { font-family: var(--font-serif); font-size: 32px; font-weight: 500; color: var(--navy); margin-top: 6px; }
+
+  .sticky {
+    position: absolute;
+    bottom: 100px;
+    right: 80px;
+    background: #FFE9A0;
+    padding: 16px 20px;
+    max-width: 240px;
+    transform: rotate(3.5deg);
+    box-shadow: 3px 6px 16px rgba(0,0,0,0.10);
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1.25;
+    color: var(--ink);
+    z-index: 5;
+  }
+  .sticky strong { color: var(--brand-pink); }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+  <div class="layout">
+    <div class="head">
+      <div>
+        <div class="head-num">— feature 02 —</div>
+        <h1><em>Tracker</em>.<br>Replace the spreadsheet.</h1>
+      </div>
+      <div>
+        <p class="one-liner">A one-sentence description of what this feature does in your customer's day-to-day. Be specific about <em>what gets faster</em>, not abstract.</p>
+      </div>
+    </div>
+    <div class="mockup-area">
+      <div class="browser-window">
+        <div class="chrome">
+          <div class="traffic-lights"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="url-bar">🔒 <strong>app.example.com</strong>/dashboard</div>
+        </div>
+        <div class="browser-content">
+          <h2>Min jakt — your tracker view</h2>
+          <div class="placeholder-data">
+            <div class="placeholder-card"><div class="label">Active applications</div><div class="value">14</div></div>
+            <div class="placeholder-card"><div class="label">Interviews scheduled</div><div class="value">3</div></div>
+            <div class="placeholder-card"><div class="label">Auto-followups due</div><div class="value">5</div></div>
+          </div>
+          <div style="margin-top: 24px; padding: 20px; background: #fafafa; font-family: var(--font-sans); font-size: 13px; color: #888;">
+            [ replace this block with your actual UI mockup ]
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky">
+      <strong>The point:</strong> she never opens an Excel again. Status streams in.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!--
+  Browser Window Frame · saga-design
+  ---
+  Use for: showing web product mockups in pitch decks, "the dashboard" slides.
+
+  Variants:
+  - Default: macOS-style chrome (red/yellow/green dots)
+  - Add class .windows for Windows-style chrome
+  - Add class .minimal for reduced chrome (just URL bar)
+
+  Sized to fit a 1920×1080 slide with margin. Adjust width/height as needed.
+-->
+<style>
+  .browser-window {
+    width: 1400px;
+    height: 800px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.10);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .browser-window .chrome {
+    height: 44px;
+    background: #f5f5f7;
+    border-bottom: 1px solid #e5e5e7;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .browser-window .traffic-lights {
+    display: flex;
+    gap: 8px;
+  }
+
+  .browser-window .traffic-lights .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .browser-window .traffic-lights .red { background: #ed6a5e; }
+  .browser-window .traffic-lights .yellow { background: #f4bf4f; }
+  .browser-window .traffic-lights .green { background: #62c454; }
+
+  .browser-window .nav-buttons {
+    display: flex;
+    gap: 6px;
+    margin-left: 8px;
+    color: #888;
+    font-size: 16px;
+  }
+
+  .browser-window .url-bar {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e0e0e2;
+    border-radius: 6px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    font-size: 13px;
+    color: #1a1a1a;
+    margin-left: 12px;
+    max-width: 700px;
+  }
+
+  .browser-window .url-bar .lock {
+    color: #888;
+    margin-right: 8px;
+    font-size: 12px;
+  }
+
+  .browser-window .url-bar .url-text {
+    color: #888;
+  }
+
+  .browser-window .url-bar .url-domain {
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  .browser-window .browser-content {
+    width: 100%;
+    height: calc(100% - 44px);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  /* Variants */
+  .browser-window.minimal .nav-buttons,
+  .browser-window.minimal .traffic-lights {
+    display: none;
+  }
+</style>
+
+<!-- =========================================== -->
+<!-- COPY FROM HERE INTO YOUR SLIDE              -->
+<!-- =========================================== -->
+<div class="browser-window">
+  <div class="chrome">
+    <div class="traffic-lights">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <div class="nav-buttons">‹ ›</div>
+    <div class="url-bar">
+      <span class="lock">🔒</span>
+      <span class="url-text"><span class="url-domain">app.example.com</span>/dashboard</span>
+    </div>
+  </div>
+  <div class="browser-content">
+    <!-- YOUR DASHBOARD / WEB UI MOCKUP HERE -->
+    <div style="padding: 32px; font-family: -apple-system, sans-serif;">
+      <h1 style="margin: 0 0 16px; font-size: 32px;">Your dashboard</h1>
+      <p style="color: #666; line-height: 1.6;">Replace this with your actual web product mockup.</p>
+    </div>
+  </div>
+</div>

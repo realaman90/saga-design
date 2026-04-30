@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Board update headline · Compass aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  :root { --paper: #FAFAFA; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 80px; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .quarter {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+  .number {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 380px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .number .small { font-size: 80px; vertical-align: top; padding-top: 60px; display: inline-block; color: var(--brand-pink); }
+  .label {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-top: 32px;
+    max-width: 1100px;
+  }
+  .label em { color: var(--brand-pink); font-style: italic; }
+  .footnote { font-family: var(--font-sans); font-size: 16px; color: var(--ink-mute); margin-top: 40px; max-width: 800px; line-height: 1.5; }
+  .delta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: 24px; color: var(--brand-pink); margin-top: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="quarter">Q2 · 2026 · Board Update</div>
+    <div class="number">2.4<span class="small">×</span></div>
+    <div class="delta">↑ +28% vs Q1</div>
+    <div class="label">The headline number for the quarter — <em>net new revenue</em>, <em>retention</em>, or whatever single metric matters most. One sentence, no hedging.</div>
+    <div class="footnote">Brief footnote explaining the methodology, what's included, and the comparable period — so the board doesn't have to ask. Keep it to two lines maximum.</div>
+  </div>
+</body>
+</html>

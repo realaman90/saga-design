@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Pitch deck three-pillars · Compass aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  :root { --paper: #FAFAFA; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 80px; z-index: 2; }
+  .head { margin-bottom: 56px; max-width: 1300px; }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  h1 .accent { color: var(--brand-pink); }
+  .lede { font-family: var(--font-sans); font-size: 22px; line-height: 1.5; color: var(--ink-soft); margin-top: 24px; max-width: 900px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 2px solid var(--ink); padding-top: 36px; }
+  .p { display: flex; flex-direction: column; }
+  .p-num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .p-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .p-body { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; color: var(--ink); margin-bottom: 24px; }
+  .p-list { list-style: none; padding-top: 16px; border-top: 1px solid var(--ink-mute); }
+  .p-list li { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); padding: 8px 0; border-bottom: 1px dotted #ddd; }
+  .p-list li::before { content: '— '; color: var(--brand-pink); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="head">
+      <h1>Three things.<br>That's the entire <span class="accent">strategy.</span></h1>
+      <p class="lede">A short paragraph of supporting context for the three pillars below — what they collectively replace, why they matter together, and what changes if we ship them.</p>
+    </div>
+    <div class="pillars">
+      <div class="p">
+        <div class="p-num">Pillar 01</div>
+        <div class="p-name">Track.</div>
+        <div class="p-body">A short, dense description of what this pillar does and why it matters most.</div>
+        <ul class="p-list">
+          <li>Concrete capability one</li>
+          <li>Concrete capability two</li>
+          <li>Concrete capability three</li>
+        </ul>
+      </div>
+      <div class="p">
+        <div class="p-num">Pillar 02</div>
+        <div class="p-name">Match.</div>
+        <div class="p-body">A short, dense description of what this pillar does and why it matters most.</div>
+        <ul class="p-list">
+          <li>Concrete capability one</li>
+          <li>Concrete capability two</li>
+          <li>Concrete capability three</li>
+        </ul>
+      </div>
+      <div class="p">
+        <div class="p-num">Pillar 03</div>
+        <div class="p-name">Upskill.</div>
+        <div class="p-body">A short, dense description of what this pillar does and why it matters most.</div>
+        <ul class="p-list">
+          <li>Concrete capability one</li>
+          <li>Concrete capability two</li>
+          <li>Concrete capability three</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

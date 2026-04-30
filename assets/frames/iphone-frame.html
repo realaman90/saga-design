@@ -1,0 +1,156 @@
+<!--
+  iPhone 15 Pro Frame · saga-design
+  ---
+  Drop-in component for showing app/product mockups inside an iPhone bezel.
+  Used for: pitch deck product walkthroughs, "see this in your hand" slides.
+
+  Usage:
+  - Copy the <style> block + .iphone-frame markup into your slide HTML
+  - Replace the .iphone-content child with your mockup
+  - Adjust scale via CSS transform if needed
+
+  Specs (iPhone 15 Pro):
+  - Outer frame: 393×852 (logical) — render at 1.5x = 590×1278
+  - Dynamic island: 124×36 px, top: 12px, centered
+  - Status bar: 54px tall (time left, signals/battery right)
+  - Content top padding: 54px (clears status bar)
+  - Home indicator: bottom 5px from edge, 134×5
+-->
+<style>
+  .iphone-frame {
+    width: 393px;
+    height: 852px;
+    background: #1a1a1a;
+    border-radius: 56px;
+    padding: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .iphone-frame .screen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .iphone-frame .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 124px;
+    height: 36px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 10;
+  }
+
+  .iphone-frame .status-bar {
+    position: absolute;
+    top: 16px;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1a1a1a;
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  .iphone-frame .status-bar .time {
+    width: 100px;
+    /* avoid the dynamic island */
+  }
+
+  .iphone-frame .status-bar .icons {
+    width: 100px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    align-items: center;
+    /* avoid the dynamic island */
+  }
+
+  .iphone-frame .status-bar .signal-bars {
+    display: inline-block;
+    width: 18px;
+    height: 12px;
+    background: linear-gradient(to right, #1a1a1a 70%, transparent 70%);
+  }
+
+  .iphone-frame .status-bar .battery {
+    display: inline-block;
+    width: 26px;
+    height: 12px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .iphone-frame .status-bar .battery::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    bottom: 1px;
+    width: 75%;
+    background: #1a1a1a;
+    border-radius: 1px;
+  }
+
+  .iphone-frame .iphone-content {
+    position: absolute;
+    top: 54px;     /* below status bar */
+    left: 0;
+    right: 0;
+    bottom: 24px;  /* above home indicator */
+    overflow: hidden;
+  }
+
+  .iphone-frame .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: #1a1a1a;
+    border-radius: 3px;
+    z-index: 10;
+    opacity: 0.4;
+  }
+</style>
+
+<!-- =========================================== -->
+<!-- COPY FROM HERE INTO YOUR SLIDE              -->
+<!-- =========================================== -->
+<div class="iphone-frame">
+  <div class="screen">
+    <div class="dynamic-island"></div>
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <span class="icons">
+        <span class="signal-bars"></span>
+        <span class="battery"></span>
+      </span>
+    </div>
+    <div class="iphone-content">
+      <!-- YOUR MOCKUP CONTENT HERE -->
+      <div style="padding: 24px; font-family: -apple-system, sans-serif;">
+        <h2 style="margin: 0 0 12px;">Your App</h2>
+        <p style="color: #666; line-height: 1.5;">Replace this content with your actual mockup.</p>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<!--
+  macOS Window Frame · saga-design
+  ---
+  Use for: showing desktop apps in pitch decks (IDE screenshots, design tool mockups, etc.)
+
+  Different from browser-window: no URL bar, has app title in chrome.
+-->
+<style>
+  .macos-window {
+    width: 1400px;
+    height: 880px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.10);
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .macos-window .chrome {
+    height: 38px;
+    background: linear-gradient(to bottom, #f7f7f9, #ebebed);
+    border-bottom: 1px solid #d0d0d2;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 12px;
+    position: relative;
+  }
+
+  .macos-window .traffic-lights {
+    display: flex;
+    gap: 8px;
+  }
+
+  .macos-window .traffic-lights .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .macos-window .traffic-lights .red { background: #ed6a5e; }
+  .macos-window .traffic-lights .yellow { background: #f4bf4f; }
+  .macos-window .traffic-lights .green { background: #62c454; }
+
+  .macos-window .app-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #444;
+  }
+
+  .macos-window .macos-content {
+    width: 100%;
+    height: calc(100% - 38px);
+    overflow: hidden;
+    background: #fff;
+  }
+</style>
+
+<!-- =========================================== -->
+<!-- COPY FROM HERE INTO YOUR SLIDE              -->
+<!-- =========================================== -->
+<div class="macos-window">
+  <div class="chrome">
+    <div class="traffic-lights">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <div class="app-title">Your App — Untitled</div>
+  </div>
+  <div class="macos-content">
+    <!-- YOUR DESKTOP APP MOCKUP HERE -->
+    <div style="padding: 32px; font-family: -apple-system, sans-serif;">
+      <h2>Your desktop app</h2>
+      <p style="color: #666;">Replace with your IDE / design-tool / desktop app mockup.</p>
+    </div>
+  </div>
+</div>

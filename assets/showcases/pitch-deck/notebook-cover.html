@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Pitch deck cover · Notebook aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 160px; }
+  .stamp { font-family: var(--font-display); font-size: 38px; color: var(--brand-pink); transform: rotate(-3deg); margin-bottom: 12px; display: inline-block; }
+  .product { font-family: var(--font-serif); font-weight: 500; font-size: 280px; letter-spacing: -0.025em; color: var(--navy); line-height: 0.92; }
+  .product .dot { color: var(--brand-pink); }
+  .tagline { font-family: var(--font-display); font-size: 64px; color: var(--brand-blue); transform: rotate(-0.8deg); line-height: 1.05; margin-top: 24px; margin-bottom: 64px; }
+  .for-whom { font-family: var(--font-serif); font-style: italic; font-size: 30px; color: var(--ink-soft); }
+  .for-whom em { color: var(--brand-pink); font-weight: 500; }
+  .heart { position: absolute; bottom: 80px; right: 60px; width: 220px; height: 220px; transform: rotate(8deg); }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+  <div>
+    <div class="stamp">— Introducing —</div>
+    <div class="product">YourProduct<span class="dot">.</span></div>
+    <div class="tagline">a one-line emotional<br>tagline here.</div>
+    <div class="for-whom">For <em>them</em>. For <em>us</em>. For everyone in between.</div>
+  </div>
+  <svg class="heart" viewBox="0 0 220 220" fill="none">
+    <path d="M110 188 C 60 152, 22 124, 22 82 C 22 50, 50 36, 75 50 C 92 60, 104 80, 110 96 C 116 80, 128 60, 145 50 C 170 36, 198 50, 198 82 C 198 124, 160 152, 110 188 Z"
+          stroke="#E7317C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P05 · Meet Anna · Pathway</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body {
+    padding: 0;
+  }
+
+  .grid-paper { opacity: 0.7; }
+
+  /* Page header */
+  .page-header {
+    top: 56px;
+  }
+
+  .header-tag {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--brand-pink);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Two-column layout */
+  .layout {
+    position: absolute;
+    top: 160px;
+    left: 80px;
+    right: 80px;
+    bottom: 120px;
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 80px;
+    z-index: 2;
+  }
+
+  /* LEFT: photo */
+  .photo-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .photo-frame {
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 4/3;
+    transform: rotate(-1.2deg);
+    transition: transform 0.3s;
+  }
+
+  .photo-frame img {
+    aspect-ratio: 4/3;
+  }
+
+  .photo-frame .caption {
+    text-align: center;
+    font-size: 24px;
+  }
+
+  /* Loose scribble annotation pointing to photo */
+  .photo-annotation {
+    position: absolute;
+    top: 60px;
+    right: -40px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--brand-pink);
+    transform: rotate(8deg);
+    line-height: 1.15;
+    max-width: 220px;
+    z-index: 5;
+  }
+
+  .photo-annotation::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 30px;
+    width: 80px;
+    height: 1.5px;
+    background: var(--brand-pink);
+    transform: rotate(15deg);
+    transform-origin: left;
+    border-radius: 1px;
+  }
+
+  /* RIGHT column */
+  .text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 24px;
+  }
+
+  .name-block {
+    line-height: 1;
+  }
+
+  .meet-line {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--ink-mute);
+    margin-bottom: 4px;
+  }
+
+  .name-block h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 142px;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  .name-block .age {
+    font-family: var(--font-display);
+    font-size: 56px;
+    color: var(--brand-pink);
+    margin-left: 14px;
+  }
+
+  /* Fact grid */
+  .facts {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    row-gap: 14px;
+    column-gap: 24px;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 24px;
+  }
+
+  .facts dt {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 500;
+    padding-top: 4px;
+  }
+
+  .facts dd {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .facts dd em {
+    color: var(--brand-pink);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    position: relative;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 30px;
+    color: var(--ink);
+    line-height: 1.35;
+    padding: 24px 0 0 36px;
+    border-left: 3px solid var(--brand-pink);
+  }
+
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    left: 8px;
+    top: -14px;
+    font-family: var(--font-serif);
+    font-size: 96px;
+    color: var(--brand-pink);
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+
+  /* Sticky note in bottom right */
+  .sticky {
+    position: absolute;
+    bottom: 100px;
+    right: 60px;
+    transform: rotate(3.5deg);
+    z-index: 8;
+    background: #FFE9A0;
+    padding: 20px 24px;
+    max-width: 280px;
+    box-shadow: 3px 6px 16px rgba(0,0,0,0.10);
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .sticky strong {
+    color: var(--brand-pink);
+    font-weight: 600;
+  }
+
+  .sticky .sticky-tape {
+    position: absolute;
+    top: -16px;
+    right: 30px;
+    width: 80px;
+    height: 24px;
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(0,0,0,0.04);
+    transform: rotate(-8deg);
+  }
+
+  /* Footer chrome */
+  .page-footer {
+    bottom: 48px;
+  }
+
+  .footer-section {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--brand-pink);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* hand-drawn arrow from "paralegal" word to sticky note */
+  .arrow-1 {
+    position: absolute;
+    top: 700px;
+    right: 280px;
+    width: 180px;
+    height: 90px;
+    z-index: 6;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+
+  <header class="page-header">
+    <div class="masthead">
+      <img src="../assets/placeholder-logo.png" alt="Logo" class="masthead-logo">
+      <div class="masthead-text">Pathway · A product concept<br>for the team</div>
+    </div>
+    <div class="header-tag">— meet our user —</div>
+  </header>
+
+  <div class="layout">
+    <!-- Photo column -->
+    <div class="photo-col">
+      <div class="photo-frame">
+        <img src="../assets/imgs/anna_portrait.png" alt="Anna at home in Stockholm">
+        <div class="caption">Anna, at her kitchen table — Stockholm, March 2026.</div>
+      </div>
+
+    </div>
+
+    <!-- Text column -->
+    <div class="text-col">
+      <div class="name-block">
+        <div class="meet-line">— this is —</div>
+        <h1>Anna<span class="age">/ 42</span></h1>
+      </div>
+
+      <dl class="facts">
+        <dt>From</dt>
+        <dd>Kyiv, Ukraine</dd>
+
+        <dt>In Sweden</dt>
+        <dd>Since <em>2022</em> · Tällberg → Stockholm</dd>
+
+        <dt>Background</dt>
+        <dd>15 years as a paralegal in Ukraine.<br>Law degree, Kyiv National University.</dd>
+
+        <dt>Right now</dt>
+        <dd><em>Looking for work since 14 months.</em><br>Some Swedish (B1). English (C1).</dd>
+      </dl>
+
+      <blockquote class="pull-quote">
+        Back home I knew exactly who I was. Here, I am very good at something Sweden doesn't quite need — and not yet good enough at the things it does.
+        <cite>— Anna, in conversation, March 2026</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- Sticky note: composite signal -->
+  <div class="sticky">
+    <div class="sticky-tape"></div>
+    <strong>Anna is fictional</strong>—but every<br>
+    detail comes from real Foundation<br>
+    members we've spoken to.<br>
+    <span style="color: var(--brand-blue); font-size: 18px; display: block; margin-top: 8px;">87% match the same shape.</span>
+  </div>
+
+  <footer class="page-footer">
+    <div class="footer-section">~ Anna's reality</div>
+    <div><span style="font-family: var(--font-display); font-size: 26px; color: var(--brand-blue);">5</span>&nbsp;&nbsp;/&nbsp;&nbsp;23</div>
+    <div>Pathway · Working draft v1</div>
+  </footer>
+</body>
+</html>

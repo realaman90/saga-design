@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lumen · Feature · Notebook</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  body { padding: 0; }
+  .layout { position: absolute; inset: 124px 64px 80px 64px; z-index: 2; }
+  .head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 24px; align-items: end; }
+  .head-num { font-family: var(--font-display); font-size: 36px; color: var(--brand-pink); transform: rotate(-3deg); margin-bottom: 12px; display: inline-block; }
+  h1 { font-family: var(--font-serif); font-weight: 600; font-size: 56px; line-height: 0.95; letter-spacing: -0.02em; color: var(--navy); }
+  h1 em { color: var(--brand-pink); font-style: italic; }
+  .one-liner { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+  .one-liner em { color: var(--brand-pink); font-style: italic; font-weight: 500; }
+
+  .mockup-area { display: flex; justify-content: center; padding: 8px 0; }
+  .browser-window {
+    width: 1500px; height: 580px;
+    background: #0f1117;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.30), 0 8px 24px rgba(0,0,0,0.15);
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.20);
+    transform: rotate(-0.4deg);
+    color: #ddd;
+  }
+  .chrome { height: 40px; background: #1a1d27; border-bottom: 1px solid #2a2e3a; display: flex; align-items: center; padding: 0 16px; gap: 12px; }
+  .traffic-lights { display: flex; gap: 8px; }
+  .traffic-lights .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .traffic-lights .red { background: #ed6a5e; }
+  .traffic-lights .yellow { background: #f4bf4f; }
+  .traffic-lights .green { background: #62c454; }
+  .url-bar { flex: 1; max-width: 600px; height: 26px; background: #0f1117; border: 1px solid #2a2e3a; border-radius: 6px; display: flex; align-items: center; padding: 0 12px; font-family: var(--font-sans); font-size: 13px; color: #999; margin-left: 12px; }
+  .url-bar strong { color: #ddd; }
+
+  .browser-content { padding: 32px 40px; height: calc(100% - 40px); overflow: hidden; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 13px; color: #ddd; }
+
+  .alert-card {
+    background: #2a1620;
+    border: 1px solid #6e1f3a;
+    border-left: 4px solid #E7317C;
+    border-radius: 6px;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+  }
+  .alert-tag { color: #E7317C; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+  .alert-title { font-family: var(--font-serif); color: #fff; font-size: 22px; font-weight: 600; margin: 6px 0 4px; }
+  .alert-meta { color: #999; font-size: 12px; }
+
+  .verdict {
+    background: #16221f;
+    border-left: 4px solid #62c454;
+    border-radius: 6px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+  }
+  .verdict-tag { color: #62c454; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+  .verdict-text { color: #ddd; font-size: 14px; line-height: 1.5; margin-top: 6px; }
+  .verdict-text strong { color: #fff; }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .related-card { background: #1a1d27; border: 1px solid #2a2e3a; border-radius: 6px; padding: 12px 16px; font-size: 12px; color: #999; }
+  .related-card .label { font-family: var(--font-sans); font-size: 10px; color: #888; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 4px; }
+  .related-card .val { color: #ddd; font-size: 14px; }
+  .related-card .val .em { color: #E7317C; font-weight: 600; }
+
+  .sticky {
+    position: absolute;
+    bottom: 90px;
+    right: 80px;
+    background: #FFE9A0;
+    padding: 16px 22px;
+    max-width: 280px;
+    transform: rotate(3.5deg);
+    box-shadow: 3px 6px 16px rgba(0,0,0,0.10);
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--ink);
+    z-index: 5;
+  }
+  .sticky strong { color: var(--brand-pink); }
+
+  .footer {
+    position: absolute;
+    bottom: 32px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .footer .pink { font-family: var(--font-display); font-size: 22px; color: var(--brand-pink); text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+  <div class="layout">
+    <div class="head">
+      <div>
+        <div class="head-num">— feature 02 —</div>
+        <h1><em>Triage</em>.<br>The 11pm dashboard you wanted.</h1>
+      </div>
+      <div>
+        <p class="one-liner">When PagerDuty fires, Lumen tells you <em>what to look at first</em>. Not 14 panels. One verdict, three related signals, links to the actual stack trace.</p>
+      </div>
+    </div>
+    <div class="mockup-area">
+      <div class="browser-window">
+        <div class="chrome">
+          <div class="traffic-lights"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <div class="url-bar">🔒 <strong>app.lumen.io</strong>/incidents/inc-8429</div>
+        </div>
+        <div class="browser-content">
+          <div class="alert-card">
+            <div class="alert-tag">⚠ ACTIVE INCIDENT · 4 MIN</div>
+            <div class="alert-title">checkout-api · 503 spike on /confirm</div>
+            <div class="alert-meta">paged: alex@lumen.io · region: eu-west-1 · severity: page-2</div>
+          </div>
+
+          <div class="verdict">
+            <div class="verdict-tag">⚡ Lumen verdict</div>
+            <div class="verdict-text">
+              <strong>Likely cause:</strong> Postgres pool exhaustion on <span style="color: #E7317C;">prod-eu-pg-3</span>. Started 3m ago, correlates with cart-service deploy at 23:11. <strong>Look here first.</strong>
+            </div>
+          </div>
+
+          <div class="related-grid">
+            <div class="related-card">
+              <div class="label">Related deploy</div>
+              <div class="val">cart-service <span class="em">v3.4.2</span></div>
+              <div style="margin-top: 4px; color: #888;">3 min before alert · alex@</div>
+            </div>
+            <div class="related-card">
+              <div class="label">Related metric</div>
+              <div class="val"><span class="em">pool_used</span> hit 95%</div>
+              <div style="margin-top: 4px; color: #888;">prod-eu-pg-3 · graphana →</div>
+            </div>
+            <div class="related-card">
+              <div class="label">Top stack trace</div>
+              <div class="val"><span class="em">acquire timeout</span> · ×127</div>
+              <div style="margin-top: 4px; color: #888;">checkout/confirm.ts:84 →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky">
+      <strong>The point:</strong> 4 minutes from page to "I know what to fix."
+    </div>
+  </div>
+  <div class="footer">
+    <div class="pink">~ triage</div>
+    <div>03 / 15 · Lumen walkthrough</div>
+  </div>
+</body>
+</html>

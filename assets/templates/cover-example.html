@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P01 · Cover · Pathway</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 160px;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stamp {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--brand-pink);
+    transform: rotate(-3deg);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .product {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 280px;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    line-height: 0.92;
+    margin-bottom: 8px;
+  }
+
+  .product .dot {
+    color: var(--brand-pink);
+  }
+
+  .tagline {
+    font-family: var(--font-display);
+    font-size: 64px;
+    color: var(--brand-blue);
+    transform: rotate(-0.8deg);
+    line-height: 1.05;
+    margin-top: 24px;
+    margin-bottom: 64px;
+  }
+
+  .for-whom {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 30px;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+  }
+
+  .for-whom em {
+    color: var(--brand-pink);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .heart-deco {
+    position: absolute;
+    bottom: 80px;
+    right: 60px;
+    width: 220px;
+    height: 220px;
+    transform: rotate(8deg);
+    z-index: 2;
+  }
+
+  .scribble {
+    position: absolute;
+    font-family: var(--font-display);
+    color: var(--brand-pink);
+    z-index: 3;
+  }
+
+  .scribble-draft {
+    top: 168px;
+    left: 240px;
+    font-size: 30px;
+    transform: rotate(-10deg);
+    color: var(--ink-mute);
+  }
+
+  .scribble-draft::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 1px;
+    background: var(--ink-mute);
+    margin-top: 4px;
+    transform: rotate(8deg);
+  }
+
+  .scribble-arrow {
+    position: absolute;
+    top: 540px;
+    right: 290px;
+    width: 200px;
+    height: 110px;
+    z-index: 2;
+  }
+
+  .scribble-arrow-text {
+    position: absolute;
+    top: 510px;
+    right: 90px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--brand-pink);
+    transform: rotate(-6deg);
+    line-height: 1.15;
+    z-index: 3;
+    max-width: 200px;
+    text-align: left;
+  }
+
+  .corner-meta {
+    position: absolute;
+    top: 56px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 10;
+  }
+
+  .corner-meta img {
+    height: 44px;
+  }
+
+  .corner-meta-label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    border-left: 1px solid rgba(0,0,0,0.15);
+    padding-left: 14px;
+  }
+
+  .corner-date {
+    position: absolute;
+    top: 64px;
+    right: 80px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--brand-blue);
+    text-align: right;
+    line-height: 1.1;
+    z-index: 10;
+  }
+
+  .corner-date small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.18em;
+    margin-top: 2px;
+  }
+
+  .bottom-meta {
+    position: absolute;
+    bottom: 48px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    z-index: 10;
+  }
+
+  .bottom-meta .right {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--brand-blue);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+
+  <!-- Top-left corner: logo + project label -->
+  <div class="corner-meta">
+    <img src="../assets/placeholder-logo.png" alt="the Foundation">
+    <div class="corner-meta-label">A product concept<br>for the team</div>
+  </div>
+
+  <!-- Top-right corner: date stamp -->
+  <div class="corner-date">
+    29 · April 2026
+    <small>STOCKHOLM · INTERNAL</small>
+  </div>
+
+  <!-- Loose draft scribble in margin -->
+  <div class="scribble scribble-draft">working draft</div>
+
+  <div class="stage">
+    <div class="stamp">— Introducing —</div>
+    <div class="product">Pathway<span class="dot">.</span></div>
+    <div class="tagline">from a folder of jobs<br>to a job that fits.</div>
+    <div class="for-whom">For <em>Anna</em>. For <em>Maria</em>. For every woman in the partner network.</div>
+  </div>
+
+  <!-- Curved hand-drawn arrow pointing from "Pathway" word toward the heart -->
+  <svg class="scribble-arrow" viewBox="0 0 200 110" fill="none">
+    <path d="M10 20 Q 80 5, 130 50 T 185 95"
+          stroke="#E7317C" stroke-width="2.5" fill="none"
+          stroke-linecap="round" stroke-dasharray="0"
+          opacity="0.85"/>
+    <path d="M178 88 L 188 96 L 178 102"
+          stroke="#E7317C" stroke-width="2.5" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="scribble-arrow-text">extends the Foundation's<br>Pathway method →</div>
+
+  <!-- Hand-drawn pink heart (homage to logo) -->
+  <svg class="heart-deco" viewBox="0 0 220 220" fill="none">
+    <path d="M110 188
+             C 60 152, 22 124, 22 82
+             C 22 50, 50 36, 75 50
+             C 92 60, 104 80, 110 96
+             C 116 80, 128 60, 145 50
+             C 170 36, 198 50, 198 82
+             C 198 124, 160 152, 110 188 Z"
+          stroke="#E7317C"
+          stroke-width="6"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <!-- subtle inner squiggle for hand-drawn double-stroke feel -->
+    <path d="M110 175
+             C 70 145, 38 122, 40 88
+             C 42 64, 60 54, 78 64"
+          stroke="#E7317C"
+          stroke-width="1.5"
+          fill="none"
+          stroke-linecap="round"
+          opacity="0.45"/>
+  </svg>
+
+  <div class="bottom-meta">
+    <div>By <strong style="color: var(--ink-soft); font-weight: 600; letter-spacing: 0.16em;">GEMONIQ</strong> · for the Foundation · Discussion document</div>
+    <div class="right">Made with care, in Stockholm.</div>
+  </div>
+</body>
+</html>

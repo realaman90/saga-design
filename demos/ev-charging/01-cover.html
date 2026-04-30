@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EV charging research · Cover</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  :root { --paper: #FAFAF7; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: 1fr 1.2fr; }
+  .photo-band {
+    background: url('hero.png') center/cover no-repeat;
+    background-color: #1a1a1a;
+    position: relative;
+  }
+  .photo-band::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%);
+  }
+  .text-band {
+    padding: 80px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .left-col { display: flex; flex-direction: column; gap: 28px; }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    font-weight: 600;
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-style: italic;
+  }
+  h1 strong { font-style: normal; font-weight: 700; }
+  .subtitle {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    max-width: 540px;
+  }
+  .right-col { display: flex; flex-direction: column; gap: 24px; align-self: end; }
+  .meta-block { display: grid; grid-template-columns: 100px 1fr; gap: 14px; align-items: baseline; }
+  .meta-label { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.18em; color: var(--ink-mute); text-transform: uppercase; font-weight: 600; }
+  .meta-value { font-family: var(--font-serif); font-size: 18px; color: var(--ink); }
+  .author { font-family: var(--font-display); font-size: 32px; color: var(--brand-pink); margin-top: 18px; }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="photo-band"></div>
+    <div class="text-band">
+      <div class="left-col">
+        <span class="kicker">Research dossier · 2026</span>
+        <h1>The European EV charging market<br>is <strong>concentrating</strong>.</h1>
+        <p class="subtitle">A field scan of 2026 — who's buying whom, where capacity is moving, and what the next 18 months look like for new entrants.</p>
+      </div>
+      <div class="right-col">
+        <div class="meta-block">
+          <span class="meta-label">Prepared for</span>
+          <span class="meta-value">Investment committee</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">By</span>
+          <span class="meta-value">Strategy team · Gemoniq</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">April 2026</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Reading time</span>
+          <span class="meta-value">~12 minutes</span>
+        </div>
+        <div class="author">— for internal discussion —</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

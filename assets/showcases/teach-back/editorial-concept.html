@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Teach-back concept slide · Editorial aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  :root { --paper: #FFFFFF; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 80px; z-index: 2; display: flex; flex-direction: column; justify-content: center; max-width: 1500px; }
+  .step {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-style: italic;
+    margin-bottom: 36px;
+  }
+  h1 strong { font-style: normal; font-weight: 700; }
+  .body {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 1200px;
+    margin-bottom: 36px;
+  }
+  .body em { color: var(--brand-pink); font-style: italic; }
+  .example {
+    background: #FAFAF7;
+    border-left: 4px solid var(--brand-pink);
+    padding: 24px 32px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 24px;
+    max-width: 1200px;
+    border-radius: 0 8px 8px 0;
+  }
+  .example .label { font-family: var(--font-sans); font-size: 11px; color: var(--brand-pink); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; display: block; }
+  .takeaway {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    border-top: 1px solid var(--ink);
+    padding-top: 18px;
+    max-width: 1200px;
+  }
+  .takeaway strong { font-style: normal; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="step">Concept · 03 of 08</div>
+    <h1>The <strong>"specific over abstract"</strong> rule.</h1>
+    <p class="body">A short, clear explanation of the concept — written so a reader can grok it in 15 seconds. Use plain language. Avoid jargon unless you're <em>defining</em> it.</p>
+
+    <div class="example">
+      <span class="label">Example</span>
+      ❌ "Many users have problems with X"<br>
+      ✅ "73% of users abandon X after 3 attempts (n=412)"
+    </div>
+
+    <div class="takeaway"><strong>Why this matters:</strong> readers stop trusting you the moment they see hand-waving. Specific numbers build credibility even when they're not flattering.</div>
+  </div>
+</body>
+</html>

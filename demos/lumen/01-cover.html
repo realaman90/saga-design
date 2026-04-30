@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lumen · Cover · Notebook aesthetic</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  body { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 160px; }
+  .stamp {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--brand-pink);
+    transform: rotate(-3deg);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .product {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 280px;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    line-height: 0.92;
+  }
+  .product .dot { color: var(--brand-pink); }
+  .tagline {
+    font-family: var(--font-display);
+    font-size: 60px;
+    color: var(--brand-blue);
+    transform: rotate(-0.8deg);
+    line-height: 1.05;
+    margin-top: 24px;
+    margin-bottom: 56px;
+  }
+  .for-whom {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--ink-soft);
+  }
+  .for-whom em { color: var(--brand-pink); font-weight: 500; }
+
+  .corner-meta {
+    position: absolute;
+    top: 60px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-mark {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .logo-mark .dot { color: var(--brand-pink); }
+  .corner-meta-label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    border-left: 1px solid rgba(0,0,0,0.15);
+    padding-left: 14px;
+  }
+
+  .corner-date {
+    position: absolute;
+    top: 64px;
+    right: 80px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--brand-blue);
+    text-align: right;
+  }
+  .corner-date small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.18em;
+    margin-top: 2px;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: 80px;
+    right: 80px;
+    width: 180px;
+    height: 180px;
+    transform: rotate(8deg);
+  }
+
+  .scribble {
+    position: absolute;
+    top: 200px;
+    left: 240px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--brand-pink);
+    transform: rotate(-10deg);
+  }
+
+  .bottom-meta {
+    position: absolute;
+    bottom: 56px;
+    left: 80px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+
+  <div class="corner-meta">
+    <span class="logo-mark">lumen<span class="dot">.</span></span>
+    <div class="corner-meta-label">Product walkthrough<br>for technical buyers</div>
+  </div>
+  <div class="corner-date">
+    Apr · 2026
+    <small>BERLIN · DEMO</small>
+  </div>
+
+  <div class="scribble">working draft</div>
+
+  <div>
+    <div class="stamp">— a 12-min product walkthrough —</div>
+    <div class="product">Lumen<span class="dot">.</span></div>
+    <div class="tagline">observability that<br>doesn't get in your way.</div>
+    <div class="for-whom">For <em>engineers</em> who hate dashboards. For <em>SREs</em> who want signal.</div>
+  </div>
+
+  <svg class="heart" viewBox="0 0 220 220" fill="none">
+    <path d="M110 188 C 60 152, 22 124, 22 82 C 22 50, 50 36, 75 50 C 92 60, 104 80, 110 96 C 116 80, 128 60, 145 50 C 170 36, 198 50, 198 82 C 198 124, 160 152, 110 188 Z"
+          stroke="#E7317C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="bottom-meta">By Gemoniq · for Lumen demo · Internal preview</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "description": "Example prompts you can paste to your AI assistant. Each one triggers Saga to start an intake conversation, then build a deck.",
+  "examples": [
+    {
+      "id": "pitch-deck-startup",
+      "title": "Startup pitch deck (20+ slides)",
+      "prompt": "I need a 20-slide pitch deck for my startup Pathway — it's an AI job-search tool for immigrant women in Sweden. The audience is the Foundation team (a Swedish nonprofit). I want a warm, peer-to-peer aesthetic, not corporate. Include a fictional persona named Anna (42, Ukrainian paralegal). Generate documentary-style photos for the personas.",
+      "expected_aesthetic": "The Notebook",
+      "expected_outcome": "23-slide HTML + PDF, brand-aligned with client brand colors (blue + pink), AI portraits of 4 personas"
+    },
+    {
+      "id": "board-update",
+      "title": "Quarterly board update (12 slides)",
+      "prompt": "Make me a Q2 2026 board update deck. 12 slides. Cover: company name, quarter, presenter. Then 3 KPI slides (revenue, retention, NPS), 2 product release slides, 2 hiring/team slides, 1 cash position slide, 2 risk slides, 1 ask slide, 1 closing. Aesthetic: clean, structured, investor-ready (Compass style).",
+      "expected_aesthetic": "Compass",
+      "expected_outcome": "12-slide HTML + PDF in Pentagram-style grid, no AI photography needed"
+    },
+    {
+      "id": "research-dossier",
+      "title": "Research / market dossier (25 slides)",
+      "prompt": "Build me a research dossier on the European EV charging market in 2026. 25 slides. Audience is a partner pitch. Include: market size + growth, 5 key players profiled, regulatory landscape, our positioning, 3 partnership models, ask. Editorial aesthetic, lots of charts and quotes.",
+      "expected_aesthetic": "Editorial",
+      "expected_outcome": "25-slide HTML + PDF, magazine-essay feel"
+    },
+    {
+      "id": "product-walkthrough",
+      "title": "Product walkthrough (15 slides)",
+      "prompt": "I need a product walkthrough for a sales meeting. Our product is Lumen — a B2B observability platform. 15 slides. Audience: technical buyers (CTO, eng leadership). Cover, problem, our approach, 4 feature deep-dives with mockups, 3 customer case studies, pricing model placeholder, next steps. Use our brand: lumen.io. Mockup-heavy (sketched UI is fine).",
+      "expected_aesthetic": "user picks; likely Notebook for sketched UI",
+      "expected_outcome": "15-slide HTML + PDF with sketched UI mockups, brand pulled from lumen.io"
+    },
+    {
+      "id": "internal-strategy",
+      "title": "Internal strategy alignment (10 slides)",
+      "prompt": "Help me build a 10-slide internal strategy deck for my team. Topic: 'Why we're shifting from feature shipping to platform thinking in H2 2026.' Audience: 8 engineers + 2 designers. I want it conversational, not formal — like a working draft we can iterate on together.",
+      "expected_aesthetic": "The Notebook",
+      "expected_outcome": "10-slide HTML, hand-drawn / annotated feel"
+    },
+    {
+      "id": "teaching-deck",
+      "title": "Teach-back / training (18 slides)",
+      "prompt": "I need to teach my team about prompt engineering for our AI agents. 18 slides, 60-min session. Cover, why it matters, 3 fundamental concepts, 4 patterns with examples, 3 anti-patterns, exercise prompts, takeaway summary, references. Editorial / clean.",
+      "expected_aesthetic": "Editorial",
+      "expected_outcome": "18-slide HTML + PDF, lots of code blocks and quotes"
+    }
+  ],
+  "notes": [
+    "Saga always asks 4-5 intake questions before building anything. Don't over-specify in your initial prompt — leave room for the conversation.",
+    "If you name a real organization, Saga will WebSearch + WebFetch to verify and pull the brand assets.",
+    "The skill always builds 2 showcase slides first and waits for your sign-off before sprinting the rest. This is by design — it saves rework."
+  ]
+}

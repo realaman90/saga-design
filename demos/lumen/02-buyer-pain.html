@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lumen · Buyer pain · Notebook</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  body { padding: 0; }
+  .layout { position: absolute; inset: 124px 64px 80px 64px; z-index: 2; display: grid; grid-template-columns: 1fr 0.85fr; gap: 80px; }
+  .photo-col { display: flex; align-items: center; justify-content: center; }
+  .photo-frame {
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 4/3;
+    background: #fff;
+    padding: 14px 14px 56px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+    transform: rotate(-1deg);
+    position: relative;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 110px;
+    height: 28px;
+    background: rgba(255, 230, 150, 0.6);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-frame .caption {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    right: 18px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--ink-soft);
+  }
+
+  .text-col { display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .kicker::before {
+    content: '';
+    width: 36px;
+    height: 2px;
+    background: var(--brand-pink);
+    display: inline-block;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 84px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  h1 em { color: var(--brand-pink); font-style: italic; }
+  .body {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .body p + p { margin-top: 16px; }
+  .body em { color: var(--brand-pink); font-style: italic; font-weight: 500; }
+  .pull-quote {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--brand-blue);
+    line-height: 1.15;
+    transform: rotate(-1deg);
+    margin-top: 12px;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 32px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .footer .pink { font-family: var(--font-display); font-size: 22px; color: var(--brand-pink); text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+  <div class="layout">
+    <div class="photo-col">
+      <div class="photo-frame">
+        <img src="engineer.png" alt="Engineer at laptop, 11pm">
+        <div class="caption">A real on-call rotation, somewhere — Tuesday, 23:14.</div>
+      </div>
+    </div>
+    <div class="text-col">
+      <span class="kicker">Buyer pain · what we kept hearing</span>
+      <h1>Your dashboards don't <em>tell you</em> anything.</h1>
+      <div class="body">
+        <p>Engineers don't hate observability — they hate <em>opening 7 tabs</em> to find out what's actually broken.</p>
+        <p>The PagerDuty alert says <strong>503</strong>. Datadog has 14 panels. Sentry shows 200 stack traces. Slack has guesses. By the time you've correlated, the alert has self-resolved.</p>
+      </div>
+      <div class="pull-quote">"I just want it to tell me<br>what to look at."</div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="pink">~ buyer pain</div>
+    <div>02 / 15 · Lumen walkthrough</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P19 · Roadmap</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body { padding: 0; }
+  .layout {
+    position: absolute;
+    inset: 160px 80px 120px 80px;
+    z-index: 2;
+  }
+  .head-row { margin-bottom: 50px; }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 88px;
+    color: var(--navy);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-top: 14px;
+  }
+  h1 em { color: var(--brand-pink); font-style: italic; }
+  .one-liner {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    max-width: 1300px;
+  }
+  .one-liner em { color: var(--brand-pink); font-style: italic; font-weight: 500; }
+
+  .timeline {
+    position: relative;
+    margin-top: 40px;
+  }
+  .axis {
+    position: absolute;
+    top: 110px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ink-mute);
+    opacity: 0.4;
+  }
+  .quarters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .q {
+    padding: 0 22px;
+    position: relative;
+  }
+  .q::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 103px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--ink);
+    z-index: 2;
+  }
+  .q.now::before { background: var(--brand-pink); border-color: var(--brand-pink); }
+  .q.next::before { background: var(--brand-blue); border-color: var(--brand-blue); }
+  .q.future::before { background: var(--paper); border-color: var(--ink-mute); }
+
+  .q-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .q-when {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 36px;
+  }
+  .q.now .q-when { color: var(--brand-pink); }
+  .q.next .q-when { color: var(--brand-blue); }
+  .q.future .q-when { color: var(--ink-mute); }
+
+  .q-card {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    padding: 18px 20px;
+    margin-top: 28px;
+    position: relative;
+  }
+  .q.now .q-card { border-color: var(--brand-pink); border-top: 4px solid var(--brand-pink); }
+  .q.next .q-card { border-color: var(--brand-blue); border-top: 4px solid var(--brand-blue); }
+  .q.future .q-card { border-style: dashed; border-color: var(--ink-mute); background: var(--paper-2); }
+
+  .q-card-tag {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .q-card-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .q-card-title em { color: var(--brand-pink); font-style: italic; }
+  .q-card ul {
+    list-style: none;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .q-card li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .q-card li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--brand-pink);
+    font-weight: 700;
+    font-size: 22px;
+    top: -8px;
+  }
+
+  .q-card .num-users {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--brand-blue);
+  }
+  .q-card .num-users small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .anno {
+    position: absolute;
+    bottom: 100px;
+    right: 80px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--brand-pink);
+    transform: rotate(-3deg);
+    line-height: 1.2;
+    text-align: right;
+    max-width: 320px;
+    z-index: 5;
+  }
+  .anno strong { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+
+  <header class="page-header">
+    <div class="masthead">
+      <img src="../assets/placeholder-logo.png" alt="Logo" class="masthead-logo">
+      <div class="masthead-text">Pathway · A product concept<br>for the team</div>
+    </div>
+    <div style="font-family: var(--font-display); font-size: 28px; color: var(--brand-pink);">— roadmap —</div>
+  </header>
+
+  <div class="layout">
+    <div class="head-row">
+      <span class="kicker">Beyond v1 · honest pacing</span>
+      <h1>From <em>20 women</em> to<br>every chapter — in 12 months.</h1>
+      <p class="one-liner">We don't promise this all in one cycle. Here's the honest pacing — quarter by quarter, what gets built, who it's for, what new thing each release earns.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="axis"></div>
+
+      <div class="quarters">
+        <div class="q now">
+          <div class="q-label">Now · Q2 2026</div>
+          <div class="q-when">v1<br><span style="font-size: 22px;">— pilot —</span></div>
+          <div class="q-card">
+            <div class="q-card-tag">10 weeks · Stockholm</div>
+            <div class="q-card-title">Stockholm <em>pilot</em>.<br>20 women.</div>
+            <ul>
+              <li>Tracker · Match v0 · CV builder · Interview prep (EN only)</li>
+              <li>4 sectors: legal · HR ops · compliance · CS</li>
+              <li>Invite-only, vetted by the Foundation</li>
+              <li>Weekly retro with 5 of 20 users</li>
+            </ul>
+            <div class="num-users">20 users<small>1 chapter · Stockholm</small></div>
+          </div>
+        </div>
+
+        <div class="q next">
+          <div class="q-label">Q3 2026</div>
+          <div class="q-when">v1.5<br><span style="font-size: 22px;">— SE +chapters —</span></div>
+          <div class="q-card">
+            <div class="q-card-tag">Multi-chapter rollout</div>
+            <div class="q-card-title">Swedish UI<br>+ <em>3 more chapters</em>.</div>
+            <ul>
+              <li>Full SE-language UI + interview prep in SE</li>
+              <li>Chapters: Borås · Helsingborg · Karlstad</li>
+              <li>+3 sectors (engineering, healthcare, education)</li>
+              <li>Mobile-web polish</li>
+            </ul>
+            <div class="num-users">~150 users<small>4 chapters</small></div>
+          </div>
+        </div>
+
+        <div class="q future">
+          <div class="q-label">Q4 2026</div>
+          <div class="q-when">v2<br><span style="font-size: 22px;">— learning loop —</span></div>
+          <div class="q-card">
+            <div class="q-card-tag">Engine improvements</div>
+            <div class="q-card-title">Match learns from <em>alumni</em>.</div>
+            <ul>
+              <li>Alumni outcomes feed match-quality scoring</li>
+              <li>Course-partner integrations (SFI, Yrkeshögskolan)</li>
+              <li>Mentor matching by skill-overlap</li>
+              <li>Native iOS / Android app</li>
+            </ul>
+            <div class="num-users">~400 users<small>5 chapters</small></div>
+          </div>
+        </div>
+
+        <div class="q future">
+          <div class="q-label">Q1–Q2 2027</div>
+          <div class="q-when">v3<br><span style="font-size: 22px;">— open + onward —</span></div>
+          <div class="q-card">
+            <div class="q-card-tag">Beyond v1</div>
+            <div class="q-card-title">Open to <em>partner orgs</em>?<br>(careful conversation)</div>
+            <ul>
+              <li>Open the engine to other Swedish integration NGOs</li>
+              <li>Maintain the Foundation as the canonical voice / curator</li>
+              <li>Multi-language: AR · UA · DA · FI · DE</li>
+              <li><em>Strategy debate to be had — not assumed.</em></li>
+            </ul>
+            <div class="num-users">TBD<small>chapter + partners</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="page-footer">
+    <div style="font-family: var(--font-display); font-size: 26px; color: var(--brand-pink); text-transform: none; letter-spacing: 0;">~ roadmap</div>
+    <div><span style="font-family: var(--font-display); font-size: 26px; color: var(--brand-blue);">19</span>&nbsp;&nbsp;/&nbsp;&nbsp;23</div>
+    <div>Pathway · Working draft v1</div>
+  </footer>
+</body>
+</html>

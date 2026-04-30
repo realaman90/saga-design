@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q2 2026 Board Update · KPI overview</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  :root { --paper: #FAFAFA; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 80px; z-index: 2; display: flex; flex-direction: column; }
+  .quarter {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    color: var(--brand-pink);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 76px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 56px;
+  }
+  h1 em { color: var(--brand-pink); font-style: italic; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    border-top: 2px solid var(--ink);
+    padding-top: 32px;
+  }
+  .kpi { display: flex; flex-direction: column; gap: 10px; }
+  .kpi-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.20em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .kpi-value {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 80px;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .kpi-value small { font-size: 28px; color: var(--brand-pink); margin-left: 4px; }
+  .kpi-delta {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-pink);
+  }
+  .kpi-delta.down { color: #c14040; }
+  .kpi-delta.flat { color: var(--ink-mute); }
+  .kpi-body {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    border-top: 1px dotted #ccc;
+    padding-top: 10px;
+  }
+  .kpi-body em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  .second-row {
+    margin-top: 40px;
+    border-top: 1px solid var(--ink);
+    padding-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="quarter">Q2 · 2026 · KPIs at a glance</div>
+    <h1>Eight numbers.<br>Three are <em>off-track</em>.</h1>
+
+    <div class="grid">
+      <div class="kpi">
+        <span class="kpi-label">Net new ARR</span>
+        <div class="kpi-value">€8.2<small>M</small></div>
+        <span class="kpi-delta">↑ +28% QoQ</span>
+        <div class="kpi-body"><em>Above plan.</em> Enterprise expansion drove 71%.</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">NRR (Net retention)</span>
+        <div class="kpi-value">122<small>%</small></div>
+        <span class="kpi-delta">↑ +6 pts</span>
+        <div class="kpi-body"><em>Above plan.</em> Plus tier upgrade drove most of the lift.</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Logo churn</span>
+        <div class="kpi-value">2.1<small>%</small></div>
+        <span class="kpi-delta down">↓ Off track</span>
+        <div class="kpi-body"><em>Below plan.</em> Plan was 1.4%. SMB segment running hot.</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Cash runway</span>
+        <div class="kpi-value">19<small>mo</small></div>
+        <span class="kpi-delta flat">→ Flat</span>
+        <div class="kpi-body">No change vs plan. Next decision point: Q4 2026.</div>
+      </div>
+    </div>
+
+    <div class="second-row">
+      <div class="kpi">
+        <span class="kpi-label">New customer count</span>
+        <div class="kpi-value">94</div>
+        <span class="kpi-delta down">↓ Off track</span>
+        <div class="kpi-body">Plan was 130. Pipeline thin in EMEA mid-market.</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Headcount</span>
+        <div class="kpi-value">87</div>
+        <span class="kpi-delta">↑ +6</span>
+        <div class="kpi-body">Hired 6, lost 0. Eng-heavy quarter.</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">CAC payback</span>
+        <div class="kpi-value">14<small>mo</small></div>
+        <span class="kpi-delta down">↓ Off track</span>
+        <div class="kpi-body">Plan was 11mo. Driven by SMB churn (above).</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">NPS (customer)</span>
+        <div class="kpi-value">62</div>
+        <span class="kpi-delta">↑ +4</span>
+        <div class="kpi-body">Highest reading since 2024 launch.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

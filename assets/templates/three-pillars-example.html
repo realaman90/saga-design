@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P09 · Three pillars</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  body { padding: 0; }
+  .layout {
+    position: absolute;
+    inset: 160px 80px 120px 80px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+  .head-row {
+    margin-bottom: 60px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 88px;
+    color: var(--navy);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-top: 18px;
+  }
+  h1 em {
+    color: var(--brand-pink);
+    font-style: italic;
+  }
+  .sub {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    max-width: 1100px;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    flex: 1;
+  }
+  .pillar {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    border-bottom: 6px solid var(--brand-blue);
+    padding: 36px 32px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .pillar:nth-child(1) { transform: rotate(-1deg); border-bottom-color: var(--brand-blue); }
+  .pillar:nth-child(2) { transform: rotate(0.5deg); border-bottom-color: var(--brand-pink); }
+  .pillar:nth-child(3) { transform: rotate(-0.6deg); border-bottom-color: var(--amber); }
+
+  .p-num {
+    position: absolute;
+    top: -28px;
+    left: -10px;
+    background: var(--paper);
+    padding: 0 10px;
+    font-family: var(--font-display);
+    font-size: 64px;
+    color: var(--brand-pink);
+    line-height: 1;
+    transform: rotate(-4deg);
+  }
+
+  .p-tag {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .p-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 64px;
+    color: var(--navy);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .p-swedish {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+    transform: rotate(-1deg);
+  }
+
+  .p-desc {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .p-desc em {
+    color: var(--brand-pink);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .p-list {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px dashed var(--ink-mute);
+  }
+  .p-list li {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .p-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--brand-pink);
+    font-weight: 600;
+  }
+
+  .pillar-arrow {
+    position: absolute;
+    top: 120px;
+    width: 60px;
+    height: 80px;
+    z-index: 3;
+  }
+  .pillar-arrow.a1 { left: 32%; }
+  .pillar-arrow.a2 { left: 65%; }
+
+  /* Side annotation */
+  .side-note {
+    position: absolute;
+    top: 280px;
+    right: 60px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--brand-pink);
+    transform: rotate(8deg);
+    line-height: 1.15;
+    text-align: right;
+    max-width: 220px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-paper"></div>
+
+  <header class="page-header">
+    <div class="masthead">
+      <img src="../assets/placeholder-logo.png" alt="Logo" class="masthead-logo">
+      <div class="masthead-text">Pathway · A product concept<br>for the team</div>
+    </div>
+    <div style="font-family: var(--font-display); font-size: 28px; color: var(--brand-pink);">— three pillars —</div>
+  </header>
+
+  <div class="layout">
+    <div class="head-row">
+      <span class="kicker">how it works · at a glance</span>
+      <h1>Pathway does <em>three things</em>.<br>That's it.</h1>
+      <p class="sub">Each pillar maps to a real partner pain point. Together, they replace the spreadsheet, replace the doom-scroll, and replace the "I don't know what to learn next" silence.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-num">01</div>
+        <div class="p-tag">Pillar one</div>
+        <div class="p-name">Track.</div>
+        <div class="p-swedish">~ <span style="color: var(--brand-blue);">spåra</span></div>
+        <div class="p-desc">Every application, every status, <em>every conversation</em>, in one place — without typing it twice.</div>
+        <ul class="p-list">
+          <li>Auto-pull from Arbetsförmedlingen, Indeed, LinkedIn</li>
+          <li>One-click "I applied" + smart status updates</li>
+          <li>Reminders that fire only when needed</li>
+        </ul>
+      </div>
+
+      <div class="pillar">
+        <div class="p-num">02</div>
+        <div class="p-tag">Pillar two</div>
+        <div class="p-name">Match.</div>
+        <div class="p-swedish">~ <span style="color: var(--brand-pink);">matcha</span></div>
+        <div class="p-desc">Surfaces roles <em>two steps from where you came from</em> — adjacent sectors you didn't think to look at.</div>
+        <ul class="p-list">
+          <li>Skill-graph from past CV → adjacent job families</li>
+          <li>Sector-pivot suggestions ("paralegal → compliance")</li>
+          <li>A weekly "5 jobs you didn't know to look at"</li>
+        </ul>
+      </div>
+
+      <div class="pillar">
+        <div class="p-num">03</div>
+        <div class="p-tag">Pillar three</div>
+        <div class="p-name">Upskill.</div>
+        <div class="p-swedish">~ <span style="color: var(--amber);">utveckla</span></div>
+        <div class="p-desc">If a target role needs one more skill — <em>name it</em>, point at the course, mark progress.</div>
+        <ul class="p-list">
+          <li>Concrete course recs (SFI, Yrkeshögskolan, Coursera)</li>
+          <li>Time-to-readiness estimate per target role</li>
+          <li>A 90-day plan, not a wishlist</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div style="font-family: var(--font-display); font-size: 26px; color: var(--brand-pink); text-transform: none; letter-spacing: 0;">~ three pillars</div>
+    <div><span style="font-family: var(--font-display); font-size: 26px; color: var(--brand-blue);">9</span>&nbsp;&nbsp;/&nbsp;&nbsp;23</div>
+    <div>Pathway · Working draft v1</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Showcase · Pitch deck persona · Editorial aesthetic</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  :root { --paper: #FFFFFF; }
+  body { padding: 0; }
+  .layout { position: absolute; inset: 80px; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .photo-area { display: flex; align-items: center; }
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #f4f4f4 0%, #e5e5e7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .text-area { display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 84px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-style: italic;
+  }
+  h1 strong { font-style: normal; font-weight: 600; }
+  blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--ink);
+    padding-left: 24px;
+  }
+  blockquote cite { display: block; font-style: normal; font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.18em; color: var(--ink-mute); text-transform: uppercase; margin-top: 16px; }
+  .meta { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); letter-spacing: 0.04em; line-height: 1.7; }
+  .meta strong { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <div class="photo-area">
+      <div class="photo-placeholder">[ Documentary portrait of subject ]</div>
+    </div>
+    <div class="text-area">
+      <span class="kicker">Profile · 01</span>
+      <h1>Subject Name,<br><strong>and the year that changed everything.</strong></h1>
+      <blockquote>
+        A pull quote that captures the emotional truth of this person's story in their own words.
+        <cite>— Subject Name, Stockholm, 2026</cite>
+      </blockquote>
+      <div class="meta">
+        <strong>Born</strong> in [origin], <strong>arrived</strong> [year]. <strong>Was</strong> [profession]. <strong>Now</strong> [current state].
+      </div>
+    </div>
+  </div>
+</body>
+</html>
